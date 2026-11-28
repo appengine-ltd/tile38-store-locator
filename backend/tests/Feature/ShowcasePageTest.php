@@ -11,6 +11,7 @@ beforeEach(function (): void {
 });
 
 test('the showcase page renders the million-store proof', function (): void {
+    $this->withoutVite();
     $this->get('/')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->component('Showcase')
         ->where('initial.count', 1_000_000)
