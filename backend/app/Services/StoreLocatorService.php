@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Services;
 
-use Ronappleton\Tile38PhpClient\Clients\Tile38;
-use Ronappleton\Tile38PhpClient\Commands\Objects\Bounds;
-use Ronappleton\Tile38PhpClient\Commands\Objects\Point;
+use AppEngine\Tile38PhpClient\Clients\Tile38;
+use AppEngine\Tile38PhpClient\Commands\Objects\Bounds;
+use AppEngine\Tile38PhpClient\Commands\Objects\Point;
 
 use function array_map;
 use function array_values;

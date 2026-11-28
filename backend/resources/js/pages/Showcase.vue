@@ -60,7 +60,7 @@ onMounted(() => {
                 <span>TILE38 {{ props.initial.tile38_version }}</span>
                 <a
                     class="text-[#2dd4bf] hover:text-[#99f6e4]"
-                    href="https://github.com/ronappleton/tile38-php-client"
+                    href="https://github.com/appengine-ltd/tile38-php-client"
                     >GitHub ↗</a
                 >
             </div>
