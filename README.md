@@ -1,9 +1,8 @@
-# tile38-store-locator
+# Tile38 Store Locator Showcase
 
-A live million-store locator showcase for
-[`ronappleton/tile38-php-client`](https://github.com/ronappleton/tile38-php-client).
-The map proves that Tile38 can search a huge spatial collection without sending
-one million markers to the browser.
+A reference application from App Engine Ltd demonstrating indexed spatial lookup for one million
+synthetic stores with Tile38. The Laravel API queries the spatial index and sends only bounded
+result sets to the MapLibre client, keeping the full dataset on the server.
 
 ## Quick start
 
@@ -11,9 +10,9 @@ one million markers to the browser.
 make up
 ```
 
-Open [http://localhost:8000](http://localhost:8000). The first boot loads
-1,000,000 synthetic stores into Tile38 through the client's phpredis pipeline
-helper. The dataset is persisted in the `tile38data` volume.
+Open [http://localhost:8000](http://localhost:8000). On first startup, the seeder loads one
+million synthetic stores into Tile38 using the PHP client's phpredis pipeline helper. The dataset
+is persisted in the `tile38data` volume.
 
 Useful commands:
 
@@ -23,7 +22,12 @@ make benchmark
 make down
 ```
 
-Requirements: Docker, Docker Compose, and `jq` for the benchmark command.
+## Requirements
+
+- Docker and Docker Compose
+- `jq` for the benchmark command
+- PHP 8.3 or later for local backend development; the Docker image uses PHP 8.5
+- Tile38 1.38.0 (the version configured by the supplied Docker stack)
 
 ## What it demonstrates
 
@@ -34,8 +38,9 @@ Requirements: Docker, Docker Compose, and `jq` for the benchmark command.
 - Measured server-side lookup latency against one million indexed points.
 - MapLibre rendering of only the returned answer set, never the full dataset.
 
-The stores are synthetic and clearly labeled. The benchmark measures the live
-Tile38 instance in Docker; it is not a claim about every production workload.
+The dataset is synthetic and identified as such in the interface. Benchmarks measure the local
+Tile38 instance in Docker and should be interpreted in the context of the configured environment
+and query workload.
 
 ## Layout
 
@@ -74,9 +79,9 @@ million-store collection stays inside Tile38.
 
 ## Client dependency
 
-The showcase uses `ronappleton/tile38-php-client` v1.2+, including its
-`pipeline()` helper. The nearest-N query uses the existing Tile38 command
-surface:
+The application uses the [Tile38 PHP Client](https://github.com/appengine-ltd/tile38-php-client),
+maintained by App Engine Ltd, including its `pipeline()` helper. The Composer package name is
+`ronappleton/tile38-php-client`. The nearest-N query uses the client command API:
 
 ```php
 $client->nearby('stores', Point::make($lat, $lng))
