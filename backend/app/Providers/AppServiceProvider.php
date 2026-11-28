@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
-use Ronappleton\Tile38PhpClient\Clients\Tile38;
+use AppEngine\Tile38PhpClient\Clients\Tile38;
 
 class AppServiceProvider extends ServiceProvider
 {

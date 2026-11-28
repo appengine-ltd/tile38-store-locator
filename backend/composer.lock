@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3e7cde8e945f9ba9b40bab6388157dff",
+    "content-hash": "fc423623691835a486838ed2a9d4de22",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -4165,16 +4165,16 @@
         },
         {
             "name": "ronappleton/tile38-php-client",
-            "version": "v2.0.0",
+            "version": "dev-codex/self-hosted-ci",
             "source": {
                 "type": "git",
                 "url": "https://github.com/appengine-ltd/tile38-php-client.git",
-                "reference": "93ddf261e4e060e760019dc50747eed2ca7d11ce"
+                "reference": "7860dd6fb2bdbc6c19dc3ffc2e384ab33daf621a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/appengine-ltd/tile38-php-client/zipball/93ddf261e4e060e760019dc50747eed2ca7d11ce",
-                "reference": "93ddf261e4e060e760019dc50747eed2ca7d11ce",
+                "url": "https://api.github.com/repos/appengine-ltd/tile38-php-client/zipball/7860dd6fb2bdbc6c19dc3ffc2e384ab33daf621a",
+                "reference": "7860dd6fb2bdbc6c19dc3ffc2e384ab33daf621a",
                 "shasum": ""
             },
             "require": {
@@ -4191,15 +4191,33 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-2.x": "2.0.x-dev"
+                    "dev-3.x": "3.0.x-dev"
                 }
             },
             "autoload": {
                 "psr-4": {
-                    "Ronappleton\\Tile38PhpClient\\": "src/"
+                    "AppEngine\\Tile38PhpClient\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "autoload-dev": {
+                "psr-4": {
+                    "AppEngine\\Tile38PhpClient\\Tests\\": "tests/"
+                }
+            },
+            "scripts": {
+                "test": [
+                    "phpunit"
+                ],
+                "test:integration": [
+                    "phpunit --configuration phpunit-integration.xml"
+                ],
+                "cs": [
+                    "phpcs --standard=ruleset.xml src tests"
+                ],
+                "cs:fix": [
+                    "phpcbf --standard=ruleset.xml src tests"
+                ]
+            },
             "license": [
                 "MIT"
             ],
@@ -4211,11 +4229,10 @@
             ],
             "description": "A php client for the Tile38 Ultra Fast Geospatial Database",
             "support": {
-                "issues": "https://github.com/appengine-ltd/tile38-php-client/issues",
-                "source": "https://github.com/appengine-ltd/tile38-php-client/tree/v2.0.0"
+                "source": "https://github.com/appengine-ltd/tile38-php-client/tree/codex/self-hosted-ci",
+                "issues": "https://github.com/appengine-ltd/tile38-php-client/issues"
             },
-            "time": "2026-11-28T13:31:11+00:00",
-            "published-time": "2026-11-28T13:31:23+00:00"
+            "time": "2026-11-28T14:03:38+00:00"
         },
         {
             "name": "spomky-labs/cbor-php",
@@ -11565,9 +11582,18 @@
             "time": "2025-12-08T11:19:18+00:00"
         }
     ],
-    "aliases": [],
+    "aliases": [
+        {
+            "package": "ronappleton/tile38-php-client",
+            "version": "dev-codex/self-hosted-ci",
+            "alias": "3.0.x-dev",
+            "alias_normalized": "3.0.9999999.9999999-dev"
+        }
+    ],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "ronappleton/tile38-php-client": 20
+    },
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
