@@ -3,10 +3,11 @@ name: CI
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   app:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, X64, appengine-security]
     strategy:
       fail-fast: false
       matrix:
