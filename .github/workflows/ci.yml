@@ -38,6 +38,9 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Generate Wayfinder types
+        run: php artisan wayfinder:generate --skip-database
+
       - name: Check frontend
         run: |
           npm run lint:check
