@@ -19,7 +19,8 @@
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0",
         "laravel/wayfinder": "^0.1.14",
-        "ronappleton/tile38-php-client": "^1.2"
+        "ronappleton/tile38-php-client": "^2.0@dev",
+        "ronappleton/php-geojson": "dev-master as 2.0.x-dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.24",
@@ -121,5 +122,17 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/appengine-ltd/tile38-php-client.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/appengine-ltd/php-geojson.git",
+            "no-api": true
+        }
+    ]
 }
