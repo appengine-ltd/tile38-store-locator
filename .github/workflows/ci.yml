@@ -19,6 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
 
+      - name: Provide sudo compatibility on the root runner
+        run: |
+          if [ "$(id -u)" -eq 0 ] && ! command -v sudo >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/appengine-bin"
+            printf '#!/bin/sh\nexec "$@"\n' > "$RUNNER_TEMP/appengine-bin/sudo"
+            chmod +x "$RUNNER_TEMP/appengine-bin/sudo"
+            echo "$RUNNER_TEMP/appengine-bin" >> "$GITHUB_PATH"
+          fi
+
       - name: Set up PHP
         uses: shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240 # v2
         with:
