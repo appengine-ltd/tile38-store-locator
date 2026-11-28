@@ -40,6 +40,8 @@ jobs:
 
       - name: Generate Wayfinder types
         run: php artisan wayfinder:generate --skip-database
+        env:
+          VIEW_COMPILED_PATH: /tmp
 
       - name: Check frontend
         run: |
