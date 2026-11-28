@@ -39,7 +39,7 @@ jobs:
         run: npm ci
 
       - name: Generate Wayfinder types
-        run: php artisan wayfinder:generate --skip-database
+        run: php artisan wayfinder:generate --skip-database --with-form
         env:
           VIEW_COMPILED_PATH: /tmp
 
